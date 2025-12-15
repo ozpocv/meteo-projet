@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    font-family: 'Inria serif', serif;
+    background: #307570;
+    background: linear-gradient(169deg, rgba(42, 104, 100, 0.93) 0%, rgba(120, 186, 244, 1) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.header {
+    display: flex;
+    background-color: #ffffff;
+    height: 50px;
+    width: 100%;
+}
+.logo {
+    display: flex;
+    margin-top: 12px;
+    margin-left: 25px;
+    font-size:x-large;
+    font-weight: 900;
+
+}
+.svg-logo {
+    display:flex;
+    margin-left: 8px;
+    margin-top: -10px;
+}
+.container h1 {
+    display: flex;
+    text-decoration: line-through;
+    color:#ffffff;
+    margin-left: 500px;
+    font-size: 60px;
+
+}
+.container p {
+    display: flex;
+    margin-top: 20px;
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    margin-left: 900px;
+    margin-bottom: 90px;
+}
+.horloge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 200px;
+  margin-top: -90px;
+}
+
+.horloge svg {
+  width: 150px;
+  height: 150px;  
+  border-bottom: 2px solid white;
+}
+
+.underline {
+    text-decoration: underline;
+}
+.container {
+    margin-top: 100px;
+    flex-grow: 1;
+}
+.cta-button {
+    display: flex;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.9);
+    color: #458080;
+    width: 360px;
+    height: 80px;
+    padding: -0.5rem 3.5rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    font-weight: 500;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.features {
+    display: grid; /* au lieu de flex */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.8);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #5a9e9e;
+}
+
+.feature-title {
+    font-size: 1.2rem;
+    color: #2c5f5f;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: underline 2px #2c5f5f;
+}
+
+.feature-description {
+    color: #555;
+    line-height: 1.6;
+}
+
+footer {
+    display: flex;
+    background-color: rgb(255, 255, 255, 0.8);
+    height: 50px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: 30%;
+    }
+    
+    .logo {
+        margin-left: 1rem;
+        font-size: 1.1rem;
+    }
+    .container h1 {
+        margin-left: 10%;
+    }
+
+    .container p {
+        margin-left: 40%;
+    }
+    
+    .horloge svg {
+        height: 60px;
+        width: 60px;
+    }
+    
+    .cta-button {
+        width: 90vw;
+        max-width: 350px;
+        height: 60px;
+        font-size: 1.1rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 1rem;
+        width: 150px;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .feature-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    footer {
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container h1 {
+        font-size: 2rem;
+    }
+    
+    .container p {
+        font-size: 1.3rem;
+    }
+    
+    .horloge svg {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .cta-button {
+        height: 55px;
+        padding: 0.8rem 2rem;
+    }
+}
