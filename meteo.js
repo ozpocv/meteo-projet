@@ -289,7 +289,7 @@ function getLocation() {
 
   errorMessage.textContent = 'Récupération de votre position...';
   errorMessage.classList.remove('hidden');
-  errorMessage.style.background = 'rgba(90, 158, 158, 0.9)';
+  
 
   navigator.geolocation.getCurrentPosition(
     (position) => {

@@ -1,17 +1,21 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const app = express();
 
 const PORT = process.env.PORT || 4000;
 const GEOAPIFY_KEY = process.env.GEOAPIFY_KEY;
 
-
+// Middleware CORS
 app.use((req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
   next();
 });
 
+// Sert les fichiers statiques du dossier parent (frontend)
+app.use(express.static(path.join(__dirname, '..')));
 
+// Route API pour récupérer les places via Geoapify
 app.get('/api/places', async (req, res) => {
   const { lat, lng, type } = req.query;
 
@@ -50,6 +54,11 @@ app.get('/api/places', async (req, res) => {
     console.error('Erreur serveur /api/places :', err);
     res.status(500).json({ error: 'Erreur serveur' });
   }
+});
+
+// Route racine : sert directement meteo.html
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'meteo.html'));
 });
 
 app.listen(PORT, () => {
