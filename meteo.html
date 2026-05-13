@@ -1,102 +1,176 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherTime</title>
-    <link rel="stylesheet" href="./meteo.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&display=swap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherTime</title>
+  <link rel="stylesheet" href="./meteo.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap">
 </head>
 <body>
-    <div class="header">
-        <div class="logo">
-            WeatherTime
-            </div> 
-        </div>
-    </div>
-    <div class="container">
-        
-        <div class="search-box">
-            <input type="text" id="city-input" placeholder="Entrez une ville...">
-            <button id="search-btn">Rechercher</button>
-        </div>
+  <div class="header">
+    <div class="logo">WeatherTime</div>
+  </div>
 
-        <div id="weather-container" class="weather-container hidden">
-            <div class="weather-header">
-                <h2 id="city-name"></h2>
-                <p id="date"></p>
-            </div>
-
-            <div class="weather-main">
-                <img id="weather-icon" src="" alt="">
-                <div class="temperature">
-                    <span id="temp"></span>
-                    <span class="unit">°C</span>
-                </div>
-                <p id="description"></p>
-            </div>
-
-            <div class="weather-details">
-                <div class="detail">
-                    <span class="label">Ressenti</span>
-                    <span id="feels-like"></span>
-                </div>
-                <div class="detail">
-                    <span class="label">Humidité</span>
-                    <span id="humidity"></span>
-                </div>
-                <div class="detail">
-                    <span class="label">Vent</span>
-                    <span id="wind"></span>
-                </div>
-                <div class="detail">
-                    <span class="label">Pression</span>
-                    <span id="pressure"></span>
-                </div>
-            </div>
-
-            <div id="history-modal" class="history-modal hidden">
-                <div class="modal-content">
-                    <span class="close-modal">&times;</span>
-                    <h3 id="modal-title">Ce jour-là dans l'histoire</h3>
-                    <p id="modal-fact"></p>
-                    <small id="modal-year"></small>
-                </div>
-            </div>
-
-        </div>
-        <div class="action-buttons">
-            <button class="action-btn" id="history-btn">Fait historique</button>
-
-            <div id="history-section" class="history-section hidden">
-                <div id="history-card" class="history-card">
-                    <h3 class="history-title">Fait historique du jour</h3>
-                    <p id="historical-fact" class="history-text"></p>
-                    <span id="history-year" class="history-year"></span>
-                </div>
-            </div>
-
-            <button class="action-btn" id="quote-btn">Citation du jour</button>
-            <button class="action-btn highlight" id="mood-btn"> Humeur du jour</button>
-            <div id="mood-container"></div>
-            <div id="activity-container"></div>
-            <div id="places-container"></div>
-        </div>
-        <div id="mood-modal" class="history-modal hidden">
-            <div class="modal-content">
-                <span class="close-modal" id="close-mood-modal">&times;</span>
-                <h3 id="mood-title">Propositions pour ton humeur</h3>
-
-                <div id="mood-cards-container">
-
-                </div>
-            </div>
-        </div>
-
-
-        <div id="error-message" class="error hidden"></div>
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="city-input" placeholder="Entrez une ville...">
+      <button id="search-btn" type="button">Rechercher</button>
     </div>
 
-    <script src="meteo.js"></script>
+    <div id="weather-container" class="weather-container hidden">
+      <div class="weather-header">
+        <h2 id="city-name"></h2>
+        <p id="date"></p>
+      </div>
+
+      <div class="weather-main">
+        <img id="weather-icon" src="" alt="Icône météo">
+        <div class="temperature">
+          <span id="temp"></span>
+          <span class="unit">°C</span>
+        </div>
+        <p id="description"></p>
+      </div>
+
+      <section
+        id="forecast-section"
+        class="forecast-section"
+        aria-roledescription="carousel"
+        aria-label="Prévisions météo sur 7 jours"
+      >
+        <div class="forecast-head">
+          <h3>Prévisions sur 7 jours</h3>
+
+          <div class="forecast-nav" aria-label="Navigation du carrousel">
+            <button
+              type="button"
+              class="forecast-arrow"
+              id="forecast-prev"
+              aria-label="Voir les prévisions précédentes"
+              aria-controls="forecast-7days"
+            >
+              ‹
+            </button>
+
+            <button
+              type="button"
+              class="forecast-arrow"
+              id="forecast-next"
+              aria-label="Voir les prévisions suivantes"
+              aria-controls="forecast-7days"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div id="forecast-7days" class="forecast-grid" aria-live="polite"></div>
+      </section>
+
+      <div class="weather-details">
+        <div class="detail">
+          <span class="label">Ressenti</span>
+          <span id="feels-like"></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Humidité</span>
+          <span id="humidity"></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Vent</span>
+          <span id="wind"></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Pression</span>
+          <span id="pressure"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="history-modal" class="history-modal hidden">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modal-title">Ce jour-là dans l'histoire</h3>
+        <p id="modal-fact"></p>
+        <small id="modal-year"></small>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="action-btn" id="history-btn" type="button">Fait historique</button>
+
+      <div id="history-section" class="history-section hidden">
+        <div id="history-card" class="history-card">
+          <h3 class="history-title">Fait historique du jour</h3>
+          <p id="historical-fact" class="history-text"></p>
+          <span id="history-year" class="history-year"></span>
+        </div>
+      </div>
+
+      <button class="action-btn" id="quote-btn" type="button">Citation du jour</button>
+      <button class="action-btn highlight" id="mood-btn" type="button">Humeur du jour</button>
+
+      <div id="mood-container"></div>
+      <div id="activity-container"></div>
+      <div id="places-container"></div>
+    </div>
+
+    <div id="mood-modal" class="history-modal hidden">
+      <div class="modal-content">
+        <span class="close-modal" id="close-mood-modal">&times;</span>
+        <h3 id="mood-title">Propositions pour ton humeur</h3>
+        <div id="mood-cards-container"></div>
+      </div>
+    </div>
+
+    <div id="error-message" class="error hidden"></div>
+  </div>
+
+    <div id="forecast-modal" class="forecast-modal hidden" aria-hidden="true">
+        <div class="forecast-modal-overlay" id="forecast-modal-overlay"></div>
+
+        <div class="forecast-modal-card" role="dialog" aria-modal="true" aria-labelledby="forecast-modal-title">
+            <button type="button" class="forecast-modal-close" id="forecast-modal-close"
+                aria-label="Fermer les détails de la prévision">
+                ×
+            </button>
+
+            <p id="forecast-modal-date" class="forecast-modal-date"></p>
+            <h3 id="forecast-modal-title" class="forecast-modal-title"></h3>
+
+            <div class="forecast-modal-main">
+                <img id="forecast-modal-icon" src="" alt="">
+                <div class="forecast-modal-temp" id="forecast-modal-temp"></div>
+                <p id="forecast-modal-desc" class="forecast-modal-desc"></p>
+            </div>
+
+            <div class="forecast-modal-grid">
+                <div class="forecast-modal-detail">
+                    <span>Ressenti</span>
+                    <strong id="forecast-modal-feels"></strong>
+                </div>
+                <div class="forecast-modal-detail">
+                    <span>Pluie</span>
+                    <strong id="forecast-modal-rain"></strong>
+                </div>
+                <div class="forecast-modal-detail">
+                    <span>Vent</span>
+                    <strong id="forecast-modal-wind"></strong>
+                </div>
+                <div class="forecast-modal-detail">
+                    <span>Soleil</span>
+                    <strong id="forecast-modal-sun"></strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <script src="meteo.js"></script>
 </body>
 </html>
