@@ -15,7 +15,6 @@ const forecastContainer = document.getElementById('forecast-7days');
 const forecastPrevBtn = document.getElementById('forecast-prev');
 const forecastNextBtn = document.getElementById('forecast-next');
 
-// FORECAST MODAL
 const forecastModal        = document.getElementById('forecast-modal');
 const forecastModalOverlay = document.getElementById('forecast-modal-overlay');
 const forecastModalClose   = document.getElementById('forecast-modal-close');
@@ -47,14 +46,12 @@ const activityList    = document.getElementById('activity-list');
 const placesList      = document.getElementById('places-list');
 const placesLabel     = document.getElementById('places-label');
 
-// ─── STATE ────────────────────────────────────────────────────────────────────
 let currentHistoricalEvent = null;
 let forecastDailyData      = null;
 let currentQuote           = null;
 let currentMood            = null;
 let currentCoords          = { lat: null, lon: null };
 
-// ─── WEATHER MAP ──────────────────────────────────────────────────────────────
 const WEATHER_MAP = {
   0:  ['Sunny',                   '01d'],
   1:  ['Mainly clear',            '02d'],
@@ -115,11 +112,9 @@ const activityToPlaceType = {
 const getWeatherLabel = code => WEATHER_MAP[code]?.[0] ?? 'Variable weather';
 const getWeatherIcon  = code => WEATHER_MAP[code]?.[1] ?? '03d';
 
-// ─── HELPERS ──────────────────────────────────────────────────────────────────
 const hide = el => el?.classList.add('hidden');
 const show = el => el?.classList.remove('hidden');
 
-// ─── PANELS ───────────────────────────────────────────────────────────────────
 const ALL_PANELS = [historyPanel, quotePanel, moodPanel];
 
 function isPanelOpen(panel) {
@@ -154,7 +149,6 @@ function stopPropagationOnBody(panel) {
   panel.querySelector('.panel-body')?.addEventListener('click', e => e.stopPropagation());
 }
 
-// ─── HISTORICAL FACT ──────────────────────────────────────────────────────────
 historyPanel?.addEventListener('click', async () => {
   const opened = togglePanel(historyPanel);
   if (!opened) return;
@@ -191,7 +185,6 @@ async function loadHistoricalFact() {
   if (historyYearEl)    historyYearEl.textContent    = currentHistoricalEvent.year ? `(${currentHistoricalEvent.year})` : '';
 }
 
-// ─── QUOTE OF THE DAY ─────────────────────────────────────────────────────────
 quotePanel?.addEventListener('click', async () => {
   const opened = togglePanel(quotePanel);
   if (!opened) return;
@@ -229,7 +222,6 @@ function renderQuote() {
   if (quoteAuthorEl) quoteAuthorEl.textContent = `— ${currentQuote.a}`;
 }
 
-// ─── MOOD OF THE DAY ──────────────────────────────────────────────────────────
 moodPanel?.addEventListener('click', () => {
   const opened = togglePanel(moodPanel);
   if (!opened) return;
@@ -367,7 +359,6 @@ function renderPlaces(places, userLat, userLon, label) {
   });
 }
 
-// ─── FORECAST CAROUSEL ────────────────────────────────────────────────────────
 function getForecastScrollAmount() {
   if (!forecastContainer) return 0;
   const firstCard = forecastContainer.querySelector('.forecast-card');
@@ -385,7 +376,6 @@ function setupForecastCarousel() {
   );
 }
 
-// ─── FORECAST MODAL ───────────────────────────────────────────────────────────
 function openForecastModal(index) {
   if (!forecastDailyData || !forecastModal) return;
 
@@ -424,7 +414,6 @@ function closeForecastModal() {
   forecastModal.addEventListener('transitionend', () => forecastModal.classList.add('hidden'), { once: true });
 }
 
-// ─── WEATHER FETCH ────────────────────────────────────────────────────────────
 searchBtn?.addEventListener('click', () => {
   const city = cityInput?.value.trim();
   if (city) getWeatherByCity(city);
@@ -573,12 +562,10 @@ function getLocation() {
   );
 }
 
-// ─── GLOBAL EVENTS ────────────────────────────────────────────────────────────
 forecastModalClose?.addEventListener('click', closeForecastModal);
 forecastModalOverlay?.addEventListener('click', closeForecastModal);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeForecastModal(); });
 
-// ─── INIT ─────────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   [historyPanel, quotePanel, moodPanel].forEach(stopPropagationOnBody);
   setupForecastCarousel();
