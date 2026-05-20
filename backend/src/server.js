@@ -31,7 +31,7 @@ app.get('/api/weather', async (req, res) => {
 
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
       city
-    )}&units=metric&lang=fr&appid=${API_KEY}`;
+    )}&units=metric&lang=en&appid=${API_KEY}`;
 
     const response = await fetch(url);
     const data = await response.json();
@@ -59,7 +59,7 @@ app.get('/api/weather/coords', async (req, res) => {
       return res.status(400).json({ error: 'lat/lon requis' });
     }
 
-    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=fr&appid=${API_KEY}`;
+    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=en&appid=${API_KEY}`;
 
     const response = await fetch(url);
     const data = await response.json();
@@ -146,11 +146,12 @@ app.get('/api/places', async (req, res) => {
 });
 
 
-app.use(express.static(path.join(__dirname, '..')));
+app.use(express.static(path.join(__dirname, '../../frontend')));
+console.log('Static folder:', path.join(__dirname, '../../frontend'));
 
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'meteo.html'));
+  res.sendFile(path.join(__dirname, '../../frontend', 'index.html'));
 });
 
 

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherTime</title>
+  <link rel="stylesheet" href="./meteo.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap">
+</head>
+
+<body>
+
+  <div class="header">
+    <a href="index.html" class="logo">WeatherTime</a>
+  </div>
+
+  <div class="container">
+
+    <div class="search-box">
+      <input type="text" id="city-input" placeholder="Enter a city...">
+      <button id="search-btn" type="button">Search</button>
+    </div>
+
+    <div id="weather-container" class="weather-container hidden">
+
+      <div class="weather-header">
+        <h2 id="city-name"></h2>
+        <p id="date"></p>
+      </div>
+
+      <div class="weather-main">
+        <img id="weather-icon" src="" alt="Weather icon">
+
+        <div class="temperature">
+          <span id="temp"></span>
+          <span class="unit">°C</span>
+        </div>
+
+        <p id="description"></p>
+      </div>
+
+      <section
+        id="forecast-section"
+        class="forecast-section"
+        aria-roledescription="carousel"
+        aria-label="7-day weather forecast"
+      >
+
+        <div class="forecast-head">
+          <h3>7-Day Forecast</h3>
+
+          <div class="forecast-nav" aria-label="Carousel navigation">
+            <button
+              type="button"
+              class="forecast-arrow"
+              id="forecast-prev"
+              aria-label="View previous forecasts"
+              aria-controls="forecast-7days"
+            >
+              ‹
+            </button>
+
+            <button
+              type="button"
+              class="forecast-arrow"
+              id="forecast-next"
+              aria-label="View next forecasts"
+              aria-controls="forecast-7days"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div id="forecast-7days" class="forecast-grid" aria-live="polite"></div>
+      </section>
+
+      <div class="weather-details">
+        <div class="detail">
+          <span class="label">Feels Like</span>
+          <span id="feels-like"></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Humidity</span>
+          <span id="humidity"></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Wind</span>
+          <span id="wind"></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Pressure</span>
+          <span id="pressure"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="action-buttons">
+
+      <div
+        class="action-panel"
+        id="history-panel"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-label="Historical fact"
+      >
+
+        <div class="panel-trigger">
+          <span class="panel-label">Historical Fact</span>
+          <span class="panel-chevron">›</span>
+        </div>
+
+        <div class="panel-body" aria-live="polite">
+          <h3 class="history-title">Historical Fact of the Day</h3>
+
+          <p id="historical-fact" class="history-text"></p>
+
+          <span id="history-year" class="history-year"></span>
+        </div>
+
+      </div>
+
+      <div
+        class="action-panel"
+        id="quote-panel"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-label="Quote of the day"
+      >
+
+        <div class="panel-trigger">
+          <span class="panel-label">Quote of the Day</span>
+          <span class="panel-chevron">›</span>
+        </div>
+
+        <div class="panel-body" aria-live="polite">
+          <h3 class="history-title">Quote of the Day</h3>
+
+          <p id="quote-text" class="history-text"></p>
+
+          <span id="quote-author" class="history-year"></span>
+        </div>
+
+      </div>
+
+      <div
+        class="action-panel highlight"
+        id="mood-panel"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-label="Mood of the day"
+      >
+
+        <div class="panel-trigger">
+          <span class="panel-label">Mood of the Day</span>
+          <span class="panel-chevron">›</span>
+        </div>
+
+        <div class="panel-body">
+
+          <div id="mood-step-1">
+            <h3 class="history-title">How are you feeling today?</h3>
+
+            <div class="mood-list">
+              <button type="button" class="mood-item" data-mood="happy">
+                😄 Happy
+              </button>
+
+              <button type="button" class="mood-item" data-mood="chill">
+                😌 Chill
+              </button>
+
+              <button type="button" class="mood-item" data-mood="tired">
+                🥱 Tired
+              </button>
+
+              <button type="button" class="mood-item" data-mood="sporty">
+                💪 Sporty
+              </button>
+            </div>
+          </div>
+
+          <div id="mood-step-2" class="hidden">
+
+            <button type="button" class="back-btn" id="mood-back">
+              ← Back
+            </button>
+
+            <h3 class="history-title">What would you like to do?</h3>
+
+            <div class="activity-list" id="activity-list"></div>
+
+          </div>
+
+          <div id="mood-step-3" class="hidden">
+
+            <button type="button" class="back-btn" id="activity-back">
+              ← Back
+            </button>
+
+            <h3 class="history-title" id="places-label">
+              Best Places
+            </h3>
+
+            <div class="places-list" id="places-list"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="error-message" class="error hidden"></div>
+
+  </div>
+
+  <div id="forecast-modal" class="forecast-modal hidden" aria-hidden="true">
+
+    <div class="forecast-modal-overlay" id="forecast-modal-overlay"></div>
+
+    <div
+      class="forecast-modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="forecast-modal-title"
+    >
+
+      <button
+        type="button"
+        class="forecast-modal-close"
+        id="forecast-modal-close"
+        aria-label="Close forecast details"
+      >
+        ×
+      </button>
+
+      <p id="forecast-modal-date" class="forecast-modal-date"></p>
+
+      <h3 id="forecast-modal-title" class="forecast-modal-title"></h3>
+
+      <div class="forecast-modal-main">
+
+        <img id="forecast-modal-icon" src="" alt="">
+
+        <div class="forecast-modal-temp" id="forecast-modal-temp"></div>
+
+        <p id="forecast-modal-desc" class="forecast-modal-desc"></p>
+
+      </div>
+
+      <div class="forecast-modal-grid">
+
+        <div class="forecast-modal-detail">
+          <span>Feels Like</span>
+          <strong id="forecast-modal-feels"></strong>
+        </div>
+
+        <div class="forecast-modal-detail">
+          <span>Rain</span>
+          <strong id="forecast-modal-rain"></strong>
+        </div>
+
+        <div class="forecast-modal-detail">
+          <span>Wind</span>
+          <strong id="forecast-modal-wind"></strong>
+        </div>
+
+        <div class="forecast-modal-detail">
+          <span>Sunshine</span>
+          <strong id="forecast-modal-sun"></strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="meteo.js"></script>
+
+</body>
+</html>
